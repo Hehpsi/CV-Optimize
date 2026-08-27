@@ -11,10 +11,8 @@ load_dotenv()
 
 APP_ID = os.environ.get("ADZUNA_APP_ID")
 APP_KEY = os.environ.get("ADZUNA_APP_KEY")
-COUNTRY = "gb"  # Adzuna country code. NOTE: Adzuna has no Ireland ("ie") index -
-# supported countries are gb, us, de, fr, au, nz, ca, in, pl, br, at, za, es, it,
-# nl, sg, mx, ch. Using "gb" here returns real UK jobs, not Irish ones - there is
-# no Adzuna dataset that covers the Irish market specifically.
+COUNTRY = "gb"  
+
 BASE_URL = f"https://api.adzuna.com/v1/api/jobs/{COUNTRY}/search/1"
 
 JOBS_DIR = "jobs"
