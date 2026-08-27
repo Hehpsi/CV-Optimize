@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CV Agent Dashboard</title>
+    <style>
+        body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 900px; margin: 40px auto; color: #1a1a1a; }
+        h1 { font-size: 22px; }
+        h2 { font-size: 16px; margin-top: 40px; border-bottom: 1px solid #ddd; padding-bottom: 6px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #eee; font-size: 14px; }
+        th { color: #666; font-weight: 600; }
+        .badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+        .badge.applied { background: #d4f4dd; color: #1a7a3c; }
+        .badge.not_applied { background: #f0f0f0; color: #666; }
+        form.inline { display: inline; }
+        button, .btn { background: #1a1a1a; color: white; border: none; padding: 6px 12px; border-radius: 5px; font-size: 13px; cursor: pointer; text-decoration: none; }
+        button.secondary, .btn.secondary { background: #eee; color: #1a1a1a; }
+        a { color: #1a1a1a; }
+        .empty { color: #999; font-size: 14px; padding: 10px 0; }
+        .job-title { font-weight: 600; }
+    </style>
+</head>
+<body>
+    <h1>CV Agent Dashboard</h1>
+
+    <h2>New jobs found ({{ unprocessed|length }})</h2>
+    {% if unprocessed %}
+    <table>
+        <tr><th>Job file</th><th></th></tr>
+        {% for job_file in unprocessed %}
+        <tr>
+            <td>{{ job_file }}</td>
+            <td>
+                <form class="inline" method="post" action="{{ url_for('tailor', job_file=job_file) }}">
+                    <button type="submit">Tailor CV</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="empty">No new jobs. Run <code>python job_search.py "query" --location "..."</code> to find more.</p>
+    {% endif %}
+
+    <h2>Applications ({{ applications|length }})</h2>
+    {% if applications %}
+    <table>
+        <tr><th>Company</th><th>Role</th><th>Status</th><th>Created</th><th></th></tr>
+        {% for a in applications %}
+        <tr>
+            <td>{{ a["company"] }}</td>
+            <td class="job-title">{{ a["title"] }}</td>
+            <td><span class="badge {{ a['status'] }}">{{ "Applied" if a["status"] == "applied" else "Not applied" }}</span></td>
+            <td>{{ a["created_at"][:10] }}</td>
+            <td>
+                <a class="btn secondary" href="{{ url_for('view_application', app_id=a['id']) }}">View</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="empty">No applications tailored yet.</p>
+    {% endif %}
+</body>
+</html>

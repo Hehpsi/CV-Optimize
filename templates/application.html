@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ app["company"] }} - {{ app["title"] }}</title>
+    <style>
+        body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 800px; margin: 40px auto; color: #1a1a1a; }
+        a.back { font-size: 13px; color: #666; text-decoration: none; }
+        h1 { font-size: 22px; margin-bottom: 0; }
+        .sub { color: #666; margin-top: 4px; margin-bottom: 20px; }
+        .badge { padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+        .badge.applied { background: #d4f4dd; color: #1a7a3c; }
+        .badge.not_applied { background: #f0f0f0; color: #666; }
+        .card { background: #fafafa; border: 1px solid #eee; border-radius: 8px; padding: 16px; margin-bottom: 20px; }
+        .card h3 { margin-top: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.03em; color: #666; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 6px; font-size: 14px; }
+        .actions { display: flex; gap: 10px; margin: 20px 0; }
+        button, .btn { background: #1a1a1a; color: white; border: none; padding: 8px 16px; border-radius: 5px; font-size: 14px; cursor: pointer; text-decoration: none; }
+        button.secondary, .btn.secondary { background: #eee; color: #1a1a1a; }
+        .match-notes { font-size: 14px; line-height: 1.5; }
+        .skills { font-size: 13px; color: #444; }
+    </style>
+</head>
+<body>
+    <a class="back" href="{{ url_for('index') }}">&larr; Back to dashboard</a>
+    <h1>{{ app["title"] }}</h1>
+    <div class="sub">{{ app["company"] }} &middot;
+        <span class="badge {{ app['status'] }}">{{ "Applied" if app["status"] == "applied" else "Not applied" }}</span>
+    </div>
+
+    <div class="actions">
+        <a class="btn" href="{{ url_for('generated_file', filename=app['pdf_filename']) }}" target="_blank">Download tailored CV (PDF)</a>
+        <form method="post" action="{{ url_for('update_status', app_id=app['id']) }}">
+            {% if app["status"] == "applied" %}
+                <input type="hidden" name="status" value="not_applied">
+                <button type="submit" class="secondary">Mark as not applied</button>
+            {% else %}
+                <input type="hidden" name="status" value="applied">
+                <button type="submit">Mark as applied</button>
+            {% endif %}
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Honest match assessment</h3>
+        <p class="match-notes">{{ payload["tailored"]["match_notes"] }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Skills featured</h3>
+        <p class="skills">{{ payload["tailored"]["top_skills_to_feature"] | join(", ") }}</p>
+    </div>
+
+    <div class="card">
+        <h3>Required skills (from posting)</h3>
+        <p class="skills">{{ payload["requirements"]["required_skills"] | join(", ") }}</p>
+    </div>
+
+    {% if payload["requirements"]["preferred_skills"] %}
+    <div class="card">
+        <h3>Preferred skills (from posting)</h3>
+        <p class="skills">{{ payload["requirements"]["preferred_skills"] | join(", ") }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>

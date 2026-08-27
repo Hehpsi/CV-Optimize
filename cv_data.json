@@ -1,0 +1,107 @@
+{
+  "contact": {
+    "name": "Victor Bode-Favours",
+    "email": "victorbode.f@gmail.com",
+    "phone": "+353 892502820",
+    "github": "https://github.com/Hehpsi",
+    "linkedin": "www.linkedin.com/in/favours-v"
+  },
+  "about_variants": {
+    "data_analytics": "Computer Science graduate with hands-on experience turning raw data into clear, actionable insight from cleaning and querying datasets with SQL and Python to building interactive dashboards that surface trends and support decision-making. I combine strong analytical and critical thinking with a genuine curiosity for what the numbers are actually saying, and I take full ownership of my work from initial exploration through to a finished, communicable result.",
+    "software_engineering": "Computer Science graduate with hands-on experience building and shipping full-stack applications, from real-time web apps to AI-powered tools. I combine strong problem-solving ability with a drive to understand systems end-to-end, taking full ownership of my work from initial design through to a finished, working product.",
+    "ai_ml": "Computer Science graduate with hands-on experience building AI-powered applications, including fine-tuning and evaluating LLMs and integrating models into full-stack tools. I combine strong analytical thinking with genuine curiosity about how models behave, and take full ownership of my work from experimentation through to a finished, communicable result."
+  },
+  "about_default": "Computer Science graduate with hands-on experience turning raw data into clear, actionable insight from cleaning and querying datasets with SQL and Python to building interactive dashboards that surface trends and support decision-making. I combine strong analytical and critical thinking with a genuine curiosity for what the numbers are actually saying, and I take full ownership of my work from initial exploration through to a finished, communicable result. Comfortable working at pace in ambiguous, fast-moving environments, I thrive when I have to learn quickly and figure things out with limited direction. Strong attention to detail and a drive for continuous improvement shape how I approach every dataset and every problem. Seeking a role where I can apply and deepen my data analytics skills in a high-impact, fast-paced setting.",
+  "education": [
+    {
+      "institution": "Dublin City University",
+      "location": "Dublin, Ireland",
+      "degree": "Bachelor of Science in Computer Science",
+      "dates": "09/2021 - 06/2025",
+      "bullets": [
+        {"id": "edu_1", "text": "Professional Development: Regular practice on LeetCode for algorithmic problem-solving enhancement and completed IBM SQL certification to strengthen database management capabilities", "tags": ["algorithms", "sql", "problem-solving", "certification"]},
+        {"id": "edu_2", "text": "Technical Presentations: Presented technical projects to peers and faculty multiple times, demonstrating effective communication and presentation skills in academic settings", "tags": ["communication", "presentation"]},
+        {"id": "edu_3", "text": "Academic Leadership: Elected Class Representative for first year, facilitating communication between students and faculty while representing student interests in academic matters", "tags": ["leadership", "communication"]},
+        {"id": "edu_4", "text": "Final Year Project: Collaborated with a partner to develop a browser extension that scraped and stored news articles, leveraging an AI model to detect political bias and sentiment, to provide users with greater transparency around the media they consume", "tags": ["ai", "web-scraping", "collaboration", "python", "nlp"]}
+      ]
+    }
+  ],
+  "skills": {
+    "Languages": ["Python", "Java", "JavaScript", "SQL", "HTML", "C++"],
+    "Technologies & Frameworks": ["React", "Node.js", "Django", "Flask", "Beautiful Soup", "APIs", "NumPy"],
+    "Development Tools": ["Git", "GitHub", "Command Line Interface", "Unit Testing"],
+    "Networking & Systems": ["BGP Protocol", "Router Configuration (Juniper, Cisco)"],
+    "Soft Skills": {
+      "Communication": "Experienced in conveying technical concepts clearly within cross-functional and development teams, ensuring alignment across all members of a project.",
+      "Attention to Detail": "Developed a rigorous approach to code quality through hands-on development experience, with a strong awareness of how minor errors can have significant downstream impact on a system.",
+      "Teamwork": "Consistently collaborated in team environments, taking shared ownership of codebases, supporting colleagues' work, and contributing to a productive and cohesive team dynamic.",
+      "Time Management": "Proven ability to manage workloads effectively, prioritise tasks, and deliver work to deadlines without compromising on quality."
+    }
+  },
+  "experience": [
+    {
+      "id": "exp_dcu",
+      "company": "DCU",
+      "location": "Meath, Ireland",
+      "role": "Software Development Intern",
+      "dates": "03/2024 - 06/2024",
+      "bullets": [
+        {"id": "dcu_1", "text": "Designed and developed a questionnaire application using Python, creating the complete questionnaire format and user interface for data collection and analysis", "tags": ["python", "full-stack", "data-collection"]},
+        {"id": "dcu_2", "text": "Took instructions from supervisor and proactively sought advice on how to proceed", "tags": ["communication", "teamwork"]},
+        {"id": "dcu_3", "text": "Implemented robust data flow from questionnaire responses to database storage, ensuring reliable data capture and persistence across multiple user sessions", "tags": ["databases", "backend", "data-integrity"]},
+        {"id": "dcu_4", "text": "Identified and resolved technical issues throughout the development process, troubleshooting errors and debugging code to ensure smooth application functionality", "tags": ["debugging", "troubleshooting"]},
+        {"id": "dcu_5", "text": "Conducted thorough quality assurance testing to verify application performance, data integrity, and user experience optimisation resulting in a better end product", "tags": ["qa", "testing"]}
+      ]
+    },
+    {
+      "id": "exp_freelance",
+      "company": "Freelance",
+      "location": "Dublin, Ireland",
+      "role": "Software Developer",
+      "dates": "Regularly",
+      "bullets": [
+        {"id": "fl_1", "text": "Compared outputs from multiple LLMs to help train and evaluate model performance, identifying areas needing improvement", "tags": ["ai", "llm", "evaluation"]},
+        {"id": "fl_2", "text": "Tested LLM responses across many circumstances, contributing to more accurate model outputs", "tags": ["ai", "llm", "testing"]},
+        {"id": "fl_3", "text": "Worked with a team to understand and communicate findings, improving the speed and quality of the evaluation process", "tags": ["teamwork", "communication"]},
+        {"id": "fl_4", "text": "Deliberately introduced bugs into code samples to test an LLM's problem-solving and debugging ability in relation to programming", "tags": ["ai", "llm", "programming", "evaluation"]}
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "proj_chatroom",
+      "name": "Chat Room",
+      "year": "2026",
+      "text": "Real-time group chat web app built with Flask and Socket.IO. Users pick a display name, then either create a new private room (getting a unique 4-letter code) or join an existing one by entering a code.",
+      "tags": ["flask", "socket.io", "python", "full-stack", "real-time", "web-sockets"]
+    },
+    {
+      "id": "proj_polilens",
+      "name": "Polilens - AI News Bias Detector",
+      "year": "2025",
+      "text": "Developed a comprehensive news aggregation system with AI-powered political bias detection. Implemented Beautiful Soup for web scraping news content and integrated AI models to analyse scraped data for political bias classification. Built interactive user interface using Streamlit for news report analysis and model interaction.",
+      "tags": ["ai", "nlp", "web-scraping", "python", "streamlit", "beautiful-soup", "llm"]
+    },
+    {
+      "id": "proj_sudoku",
+      "name": "Sudoku Solver",
+      "year": "2024",
+      "text": "Developed an intelligent puzzle-solving application utilising advanced algorithmic techniques and object-oriented programming principles. Implemented a recursive backtracking algorithm to solve puzzles of varying complexity, demonstrating strong problem-solving and computational thinking skills.",
+      "tags": ["algorithms", "oop", "python", "problem-solving", "backtracking"]
+    },
+    {
+      "id": "proj_calculator",
+      "name": "Calculator Web Application",
+      "year": "2024",
+      "text": "Developed a web-based calculator using the Django framework, providing basic arithmetic operations with an intuitive user interface. Implemented Django views and templating engine for enhanced user experience and responsive design.",
+      "tags": ["django", "python", "web-development", "full-stack"]
+    },
+    {
+      "id": "proj_poker",
+      "name": "Team Poker Game",
+      "year": "2023",
+      "text": "Collaborated with team members to develop a poker game application using Java and Git version control. Coordinated development efforts through GitHub, managing code integration and resolving merge conflicts in a collaborative environment.",
+      "tags": ["java", "git", "teamwork", "version-control", "oop"]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "requirements": {
+    "job_title": "Tech Support Analyst",
+    "company": "Optum (UnitedHealth Group)",
+    "seniority": "mid",
+    "required_skills": [
+      "SQL databases",
+      "ITIL processes",
+      "Windows Desktop support",
+      "Windows Server support",
+      "Network infrastructure",
+      "TCP/IP",
+      "Microsoft Active Directory",
+      "DNS",
+      "DHCP",
+      "Remote technical support",
+      "Troubleshooting",
+      "Customer service",
+      "Stakeholder management",
+      "Case documentation",
+      "Knowledge base management"
+    ],
+    "preferred_skills": [
+      "DICOM",
+      "HL7",
+      "PACS",
+      "Healthcare IT systems",
+      "Medical imaging applications",
+      "Healthcare technology support"
+    ],
+    "keywords": [
+      "Tech Support",
+      "PACS",
+      "Radiology",
+      "Change Healthcare",
+      "ITIL",
+      "SQL",
+      "Active Directory",
+      "DNS",
+      "DHCP",
+      "TCP/IP",
+      "Windows Server",
+      "Windows Desktop",
+      "DICOM",
+      "HL7",
+      "Healthcare IT",
+      "SLA",
+      "Tier 1 Support",
+      "Remote Support",
+      "Network Infrastructure",
+      "Medical Imaging",
+      "On-call",
+      "Incident Management",
+      "Customer Support Portal",
+      "System Monitoring"
+    ],
+    "focus_area": "other",
+    "summary": "This role involves providing Tier 1 remote technical support for Change Healthcare's Radiology PACS solutions used by healthcare providers across Ireland, the UK, and France, requiring strong IT infrastructure, SQL, and ITIL skills with a preference for healthcare IT experience."
+  },
+  "tailored": {
+    "about": "Computer Science graduate with hands-on experience building applications and working with data, from designing and developing full-stack tools to troubleshooting technical issues and ensuring system reliability. I combine strong problem-solving ability with a rigorous attention to detail, taking full ownership of my work from initial development through to testing and delivery. Comfortable working at pace in ambiguous, fast-moving environments, I thrive when I have to learn quickly and figure things out with limited direction.",
+    "top_skills_to_feature": [
+      "SQL",
+      "Python",
+      "Troubleshooting & Debugging",
+      "Quality Assurance & Testing",
+      "Network Infrastructure (BGP Protocol, Router Configuration \u2013 Juniper, Cisco)",
+      "Git & GitHub",
+      "APIs",
+      "Communication & Stakeholder Management"
+    ],
+    "experience_order": [
+      "exp_dcu",
+      "exp_freelance"
+    ],
+    "experience_bullets": {
+      "exp_dcu": [
+        "Identified and resolved technical issues throughout the development process, troubleshooting errors and debugging code to ensure smooth application functionality",
+        "Conducted thorough quality assurance testing to verify application performance, data integrity, and user experience, resulting in a better end product",
+        "Implemented robust data flow from questionnaire responses to database storage, ensuring reliable data capture and persistence across multiple user sessions",
+        "Designed and developed a questionnaire application using Python, creating the complete format and user interface for data collection",
+        "Took instructions from supervisor and proactively sought advice on how to proceed"
+      ],
+      "exp_freelance": [
+        "Tested LLM responses across many circumstances, identifying issues and contributing to more accurate model outputs",
+        "Compared outputs from multiple LLMs to evaluate model performance, identifying areas needing improvement",
+        "Deliberately introduced bugs into code samples to test an LLM's problem-solving and debugging ability in relation to programming",
+        "Worked with a team to understand and communicate findings, improving the speed and quality of the evaluation process"
+      ]
+    },
+    "project_order": [
+      "proj_sudoku",
+      "proj_chatroom",
+      "proj_polilens",
+      "proj_calculator"
+    ],
+    "project_text": {
+      "proj_sudoku": "Developed an intelligent puzzle-solving application utilising advanced algorithmic techniques and object-oriented programming principles. Implemented a recursive backtracking algorithm to solve puzzles of varying complexity, demonstrating strong problem-solving and computational thinking skills.",
+      "proj_chatroom": "Real-time group chat web app built with Flask and Socket.IO. Users pick a display name, then either create a new private room (getting a unique 4-letter code) or join an existing one by entering a code.",
+      "proj_polilens": "Developed a news aggregation system with AI-powered political bias detection. Implemented Beautiful Soup for web scraping news content and integrated AI models to analyse scraped data for political bias classification. Built an interactive user interface using Streamlit for news report analysis and model interaction.",
+      "proj_calculator": "Developed a web-based calculator using the Django framework, providing basic arithmetic operations with an intuitive user interface. Implemented Django views and templating engine for responsive design and enhanced user experience."
+    },
+    "match_notes": "The candidate's strongest alignments with this role are in troubleshooting and debugging (demonstrated in the internship), SQL and database experience, network infrastructure knowledge (BGP, Juniper/Cisco router configuration), and quality assurance testing. There are significant gaps against the core requirements: the candidate has no documented experience with ITIL processes, Windows Desktop/Server support, Active Directory, DNS, DHCP, TCP/IP, remote technical support, or any healthcare IT systems (PACS, DICOM, HL7), and no customer-facing support or case documentation experience is evidenced in the source data."
+  }
+}
