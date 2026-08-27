@@ -1,21 +1,3 @@
-"""
-job_search.py
-
-Manual job ingestion layer. Searches the Adzuna job API (official,
-ToS-compliant - no scraping) for postings matching your criteria,
-and saves each result as a plain-text job description file ready
-to feed into main.py / render_cv.py.
-
-Setup:
-    Add to your .env file:
-        ADZUNA_APP_ID=your_app_id
-        ADZUNA_APP_KEY=your_app_key
-
-Usage:
-    python job_search.py "software engineer" --location "Dublin" --max 10
-    python job_search.py "graduate software engineer" --location "Ireland" --days 3
-"""
-
 import argparse
 import json
 import os

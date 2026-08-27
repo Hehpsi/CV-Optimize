@@ -8,7 +8,6 @@ client = Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
 
 EXTRACTION_PROMPT = """You are analysing a job description to extract structured, ATS-relevant requirements.
 
-Return ONLY valid JSON (no markdown fences, no preamble) matching this schema:
 
 {{
   "job_title": string,

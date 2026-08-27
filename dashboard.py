@@ -1,25 +1,3 @@
-"""
-dashboard.py
-
-A small local Flask dashboard that ties the pipeline together:
-
-  jobs/*.txt (from job_search.py)
-        |
-        v
-  [Tailor button] --> requirement_extractor.py + tailor_engine.py + render_cv.py
-        |
-        v
-  applications.db (SQLite) tracks each application + applied/not-applied status
-        |
-        v
-  Tailored PDF served for download/review
-
-Run with:
-    python dashboard.py
-
-Then open http://127.0.0.1:5000 in your browser.
-"""
-
 import json
 import os
 import sqlite3
