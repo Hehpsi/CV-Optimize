@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Search jobs - CV Agent</title>
+    <style>
+        body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 900px; margin: 40px auto; color: #1a1a1a; }
+        a.back { font-size: 13px; color: #666; text-decoration: none; }
+        h1 { font-size: 22px; }
+        form.search-form { display: flex; gap: 10px; margin: 20px 0 30px; }
+        form.search-form input[type="text"] { flex: 1; padding: 8px 10px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; }
+        form.search-form input[type="text"]#location { flex: 0.5; }
+        button, .btn { background: #1a1a1a; color: white; border: none; padding: 8px 16px; border-radius: 5px; font-size: 14px; cursor: pointer; text-decoration: none; }
+        button.secondary, .btn.secondary { background: #eee; color: #1a1a1a; }
+        .error { background: #fdecea; color: #a01c1c; padding: 10px 14px; border-radius: 6px; font-size: 14px; margin-bottom: 20px; }
+        .empty { color: #999; font-size: 14px; padding: 10px 0; }
+        .result-card { border: 1px solid #eee; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
+        .result-card h3 { margin: 0 0 4px; font-size: 16px; }
+        .result-card .meta { color: #666; font-size: 13px; margin-bottom: 10px; }
+        .result-card .snippet { font-size: 14px; line-height: 1.5; color: #333; margin-bottom: 12px; }
+        .already-badge { display: inline-block; background: #f0f0f0; color: #666; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <a class="back" href="{{ url_for('index') }}">&larr; Back to dashboard</a>
+    <h1>Search for jobs</h1>
+
+    <form class="search-form" method="post" action="{{ url_for('search') }}">
+        <input type="text" name="query" id="query" placeholder="Job title or keywords, e.g. graduate software engineer" value="{{ query }}" required>
+        <input type="text" name="location" id="location" placeholder="Location (optional)" value="{{ location }}">
+        <button type="submit">Search</button>
+    </form>
+
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+
+    {% if results %}
+    <p class="empty">{{ results|length }} result(s)</p>
+    {% for job in results %}
+    <div class="result-card">
+        <h3>{{ job.get("title", "Untitled role") }}</h3>
+        <div class="meta">
+            {{ job.get("company", {}).get("display_name", "Unknown company") }}
+            {% if job.get("location", {}).get("display_name") %} &middot; {{ job.get("location", {}).get("display_name") }}{% endif %}
+            {% if job.get("salary_min") or job.get("salary_max") %} &middot; {{ job.get("salary_min", "?")|int if job.get("salary_min") else "?" }} - {{ job.get("salary_max", "?")|int if job.get("salary_max") else "?" }}{% endif %}
+        </div>
+        <p class="snippet">{{ job.get("description", "")[:280] }}{% if job.get("description", "")|length > 280 %}&hellip;{% endif %}</p>
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <form method="post" action="{{ url_for('optimize_search_result', index=loop.index0) }}">
+                <button type="submit">Optimize CV for this job</button>
+            </form>
+            {% if job.get("redirect_url") %}
+            <a class="btn secondary" href="{{ job.get('redirect_url') }}" target="_blank">View posting</a>
+            {% endif %}
+        </div>
+    </div>
+    {% endfor %}
+    {% elif query and not error %}
+    <p class="empty">No results. Try broadening your search terms or location.</p>
+    {% endif %}
+</body>
+</html>

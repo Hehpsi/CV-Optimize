@@ -23,6 +23,7 @@
 </head>
 <body>
     <h1>CV Agent Dashboard</h1>
+    <p><a class="btn" href="{{ url_for('search') }}">🔍 Search for jobs</a></p>
 
     <h2>New jobs found ({{ unprocessed|length }})</h2>
     {% if unprocessed %}

@@ -3,11 +3,12 @@ import os
 import sqlite3
 from datetime import datetime
 
-from flask import Flask, render_template, request, redirect, url_for, send_from_directory
+from flask import Flask, render_template, request, redirect, url_for, send_from_directory, session
 
 from requirement_extractor import extract_requirements
 from tailor_engine import tailor_cv
 from render_cv import render_cv
+import job_search
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 JOBS_DIR = os.path.join(BASE_DIR, "jobs")
@@ -19,6 +20,7 @@ os.makedirs(JOBS_DIR, exist_ok=True)
 os.makedirs(GENERATED_DIR, exist_ok=True)
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "dev-only-change-me")
 
 
 def get_db():
@@ -73,11 +75,22 @@ def index():
     )
 
 
-@app.route("/tailor/<path:job_file>", methods=["POST"])
-def tailor(job_file):
+def tailor_job_file(job_file):
+    """Tailor a CV for the given job file. Returns the application id.
+    If this job was already tailored before, returns its existing id instead
+    of re-doing the work."""
+    conn = get_db()
+    existing = conn.execute(
+        "SELECT id FROM applications WHERE job_file = ?", (job_file,)
+    ).fetchone()
+    if existing is not None:
+        conn.close()
+        return existing["id"]
+    conn.close()
+
     job_path = os.path.join(JOBS_DIR, job_file)
     if not os.path.isfile(job_path):
-        return "Job file not found", 404
+        raise FileNotFoundError(job_file)
 
     with open(job_path, encoding="utf-8") as f:
         job_text = f.read()
@@ -95,7 +108,7 @@ def tailor(job_file):
     render_cv(tailored_json_path, CV_DATA_PATH, pdf_path)
 
     conn = get_db()
-    conn.execute(
+    cur = conn.execute(
         """INSERT INTO applications
            (job_file, company, title, status, match_notes, tailored_json, pdf_filename, created_at)
            VALUES (?, ?, ?, 'not_applied', ?, ?, ?, ?)""",
@@ -110,9 +123,70 @@ def tailor(job_file):
         ),
     )
     conn.commit()
+    app_id = cur.lastrowid
     conn.close()
+    return app_id
 
+
+@app.route("/tailor/<path:job_file>", methods=["POST"])
+def tailor(job_file):
+    try:
+        tailor_job_file(job_file)
+    except FileNotFoundError:
+        return "Job file not found", 404
     return redirect(url_for("index"))
+
+
+@app.route("/search", methods=["GET", "POST"])
+def search():
+    results = []
+    error = None
+    query = ""
+    location = ""
+
+    if request.method == "POST":
+        query = request.form.get("query", "").strip()
+        location = request.form.get("location", "").strip()
+
+        if not query:
+            error = "Enter a job title or keywords to search for."
+        else:
+            try:
+                results = job_search.search_jobs(query, location, max_results=20)
+            except Exception as e:
+                error = f"Search failed: {e}"
+
+        # Cache results in the session so the "Optimize" button on each
+        # card can act on them without re-hitting the Adzuna API.
+        session["last_search_results"] = results
+
+    processed = already_processed_files()
+    return render_template(
+        "search.html",
+        results=results,
+        error=error,
+        query=query,
+        location=location,
+        processed_job_files=processed,
+    )
+
+
+@app.route("/search/optimize/<int:index>", methods=["POST"])
+def optimize_search_result(index):
+    results = session.get("last_search_results", [])
+    if index < 0 or index >= len(results):
+        return "That search result has expired — please search again.", 400
+
+    job = results[index]
+    saved_paths = job_search.save_jobs([job])
+    job_file = os.path.basename(saved_paths[0])
+
+    try:
+        app_id = tailor_job_file(job_file)
+    except FileNotFoundError:
+        return "Job file not found", 404
+
+    return redirect(url_for("view_application", app_id=app_id))
 
 
 @app.route("/application/<int:app_id>")
